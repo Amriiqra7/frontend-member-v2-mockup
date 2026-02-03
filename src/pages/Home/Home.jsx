@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Box,
   Card,
@@ -27,6 +28,7 @@ import {
 import './Home.css';
 
 const Home = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(1); // Beranda is index 1
   const [balanceVisible, setBalanceVisible] = useState(false);
 
@@ -82,7 +84,11 @@ const Home = () => {
                 <NotificationsOutlined />
               </Badge>
             </IconButton>
-            <IconButton size="small" sx={{ color: '#1a1a1a' }}>
+            <IconButton
+              size="small"
+              sx={{ color: '#1a1a1a' }}
+              onClick={() => navigate('/profile')}
+            >
               <MenuIcon />
             </IconButton>
           </Box>
@@ -329,6 +335,7 @@ const Home = () => {
               <Button
                 variant="text"
                 size="small"
+                onClick={() => navigate('/balance')}
                 sx={{
                   color: '#4285f4',
                   fontSize: '14px',
